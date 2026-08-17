@@ -34,6 +34,7 @@ Another aside: every command that takes some amount of time also has a time curv
 * `SmoothStep`
 * `EaseInCubic`
 * `EaseOutCubic`
+Default curve is `SmoothStep`.
 
 ## MoveProteinToTargetCommand
 
@@ -41,6 +42,15 @@ Move the protein to a PoI.
 * `commandLength` - Length of command in seconds
 * `timeCurve` - easing function (see #Time Curves)
 * `target` - name of the PoI to move to (see #Points of Interest)
+
+## OrientToAngleCommand
+
+Rotates protein to a given angle.
+* `commandLength` - Length of command in seconds
+* `timeCurve` - easing function (see #Time Curves)
+* `angle` - angle to orient to
+* `unclamped` (optional) - if false, the angle will be clamped to a [0, 360) range. Default is false.
+* `useArgAngle` (optional) - if true, the given angle is ignored and instead the angle of the highest priority protein piece is used. Default is false.
 
 ## MoveProteinToRandomTransformCommand
 
@@ -53,8 +63,25 @@ Moves the protein to a random position. The random position is based on the forw
 * `minDistance` - minimum distance the random position should be from the PoI (in Unity units)
 * `maxDistance` - maximum distance the random position should be from the PoI (in Unity units)
 
+## MoveProteinToTargetButBreakInRangeCommand
 
-## Example!
+Identical to `MoveProteinToTargetCommand` but the command will immediately stop when the protein is in range of the target PoI. Note: the rest of the animation will still run. It is just this command that ends.
+* `commandLength` - Length of command in seconds
+* `timeCurve` - easing function (see #Time Curves)
+* `target` - name of the PoI to move to (see #Points of Interest)
+* `point` - name of the PoI to measure the distance to
+* `range` - the distance that will trigger the break (in Unity units)
+
+## WaitCommand
+
+Waits for given time in seconds.
+* `waitLength` - length of wait (in seconds)
+
+## ResetCommand
+
+Resets the protein pieces.
+
+# Example!
 
 ```<?xml version="1.0"?>
 <ProteinAnimations xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
