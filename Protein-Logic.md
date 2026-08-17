@@ -36,7 +36,7 @@ Each logic block has these fields you can set:
     * debug color that colors the markers to make it easier to tell them apart
     * Can largely be ignored
 
-## Example!
+# Example!
 
 ```<?xml version="1.0"?>
 <ProteinLogic xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
